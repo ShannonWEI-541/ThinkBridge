@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: thinkbridge-guest
+    runtime: node
+    plan: free
+    region: singapore
+    branch: guest-web
+    autoDeployTrigger: off
+    buildCommand: node --check app.js && node --test guest.test.mjs
+    startCommand: node server.mjs
+    healthCheckPath: /healthz
