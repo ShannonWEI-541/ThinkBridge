@@ -32,6 +32,7 @@ test('guest entry point, session and read-only boundary',async t=>{
        assert.deepEqual(Object.keys(JSON.parse(init.body)),['email']);
        return Response.json({challenge:'fixture'});
      case '/verify':
+       assert.deepEqual(JSON.parse(init.body),{challenge:'fixture',email:'guest@example.org',code:'fixture'});
        return Response.json({ok:true},{headers:{'Set-Cookie':session+'; Secure; HttpOnly; Path=/'}});
      case '/logout':
        assert.equal(init.headers.Cookie,session);return Response.json({ok:true});
@@ -39,7 +40,7 @@ test('guest entry point, session and read-only boundary',async t=>{
    }
  };
  assert.match((await send('/')).data,/ThinkBridge/);
- assert.match((await send('/app.js')).data,/获取验证码/);
+ const front=(await send('/app.js')).data;assert.match(front,/获取验证码/);assert.match(front,/Descope/);assert.match(front,/challenge,email:email.value.trim\(\),code/);
  assert.equal((await send('/healthz')).status,200);
  for(const path of ['/setup','/config.js','/shared.json','/server.mjs','/api/account','//example.org/','/../setup'])assert.equal((await send(path)).status,404);
  assert.equal((await send('/board',{})).status,404);
@@ -48,7 +49,7 @@ test('guest entry point, session and read-only boundary',async t=>{
  assert.equal(calls,0);
  assert.equal((await send('/board')).status,401);
  assert.equal((await send('/send',{email:'guest@example.org',role:'owner'})).status,200);
- const login=await send('/verify',{challenge:'fixture',code:'fixture'});
+ const login=await send('/verify',{challenge:'fixture',email:'guest@example.org',code:'fixture',role:'owner'});
  assert.equal(login.status,200);
  assert.match(login.headers['set-cookie'][0],/Secure; HttpOnly; SameSite=Lax/);
  const board=await send('/board',null,'other=ignore; '+session);
