@@ -101,7 +101,7 @@ function btn(cmd, html, cls = '', label = '') {
 const plus = (cmd, label) => btn(cmd, ico('plus', 18) + label, 'primary'),
   empty = t => `<div class="empty">${esc(t)}</div>`;
 const av = (k, sz = 30) =>
-  `<span class="avatar ${/^p[0-4]$/.test(k) ? k : ''}" style="--size:${sz}px" title="${esc(name(k))}">${esc(k === 'p4' ? '5' : k ? name(k)[0] : '?')}</span>`;
+  `<span class="avatar ${/^p[0-4]$/.test(k) ? k : ''}" style="--size:${sz}px" title="${esc(name(k))}">${esc(k ? name(k)[0] : '?')}</span>`;
 function tabs(items) {
   return `<div class="tabs">${items.map(t => btn('filter:' + t, t, filter === t ? 'active' : '')).join('')}</div>`;
 }
@@ -240,7 +240,7 @@ function render() {
       )
     )
     .join('');
-  app.innerHTML = `<header><div class="wrap top">${btn('page:0', 'ThinkBridge', 'brand')}<nav>${navline}</nav><div class="tools">${btn('tour', ico('help', 18) + '<span>新手教程</span>', 'guideBtn', '新手教程')}${btn('search', ico('search', 21), 'icon', '搜索全站')}${btn('activity', ico('bell', 21), 'icon', '最近动态')}<i></i>${guest() ? btn('profile', '访客 · 只读', 'guestTag', '访客 · 只读，打开账号菜单') : btn('profile', av(me, 34) + ico('down', 16), 'line', '当前账号 ' + name(me))}</div></div></header><main class="wrap">${failed ? `<div class="warning">同步失败，数据可能已过期。${btn('retry', '重新同步', 'link')}</div>` : ''}<div class="snapshot">访客只读 · 2026 年 12 月 27 日更新</div>${[overview, discussion, tasksPage, schedule, team][page]()}<footer>ThinkBridge · <a href="https://thinkbridge-unupa7.v2.appdeploy.ai/" rel="noreferrer">成员进入协作站</a></footer></main><div class="bottom">${navline}</div>`;
+  app.innerHTML = `<header><div class="wrap top">${btn('page:0', 'ThinkBridge', 'brand')}<nav>${navline}</nav><div class="tools">${btn('tour', ico('help', 18) + '<span>新手教程</span>', 'guideBtn', '新手教程')}${btn('search', ico('search', 21), 'icon', '搜索全站')}${btn('activity', ico('bell', 21), 'icon', '最近动态')}<i></i>${guest() ? btn('profile', '访客 · 只读', 'guestTag', '访客 · 只读，打开账号菜单') : btn('profile', av(me, 34) + ico('down', 16), 'line', '当前账号 ' + name(me))}</div></div></header><main class="wrap">${failed ? `<div class="warning">同步失败，数据可能已过期。${btn('retry', '重新同步', 'link')}</div>` : ''}<div class="snapshot">访客只读 · 1 月 1 日更新成员与选拔结果</div>${[overview, discussion, tasksPage, schedule, team][page]()}<footer>ThinkBridge · <a href="https://thinkbridge-unupa7.v2.appdeploy.ai/" rel="noreferrer">成员进入协作站</a></footer></main><div class="bottom">${navline}</div>`;
 }
 
 function tell(t) {
@@ -381,7 +381,7 @@ function show(cmd) {
     );
 }
 function accessPanel(){
-  modal('访客 · 只读','<p>这里展示 12 月 27 日的团队记录。原站后续修改不会实时出现在这里。</p><a class="endlink" href="https://thinkbridge-unupa7.v2.appdeploy.ai/" rel="noreferrer">成员进入协作站</a>'+btn('logout','退出登录','endlink danger'))
+  modal('访客 · 只读','<p>2027 年 1 月 1 日更新了成员与选拔结果，其他内容来自 2026 年 12 月 27 日的团队记录。访客页不实时同步。</p><a class="endlink" href="https://thinkbridge-unupa7.v2.appdeploy.ai/" rel="noreferrer">成员进入协作站</a>'+btn('logout','退出登录','endlink danger'))
 }
 document.addEventListener('input',e=>{if(e.target.id==='q')search(query=e.target.value)});
 document.addEventListener('change',e=>{if(e.target.name==='assignee'){person=e.target.value;render()}});
