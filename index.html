@@ -2013,6 +2013,136 @@
       }
       @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 
+
+      /* Responsive workspace */
+      :root{--paper:#f7f6f1;--outline:#c7c7be;--edge:#dedfd9;--blue:#204fa6;--muted:#596577;--gap:26px;color:#192a3e}
+      .wrap{width:min(1152px,92%)}
+      header{background:var(--paper);border-bottom:1px solid var(--edge)}
+      .top{height:76px}
+      .tools .guestTag{background:transparent;color:#475b74;border:0;font-size:.9rem;padding:0 4px 0 10px;font-weight:500}
+      .brand{letter-spacing:-.04em}
+      .top nav .on:after{height:2px}
+      main.wrap{padding-top:38px}
+      .hero{background:transparent;border:0;border-radius:0;box-shadow:none;margin:0 0 36px}
+      .hero .inside{gap:0;padding:8px 0 0}
+      .hero .art{width:40%;inset:0 1% 0 auto;height:100%;opacity:.91}
+      .hero .art svg{width:100%;height:100%}
+      .hero .contest{font-weight:550;font-size:.94rem;letter-spacing:.025em;color:var(--blue)}
+      .hero h1{font-size:clamp(2rem,3.6vw,2.75rem);margin:10px 0 12px;font-weight:700;line-height:1.24;letter-spacing:-.035em}
+      .hero .heroInfo{margin:0;padding:0;gap:18px;white-space:nowrap;color:#485c72;font-weight:500;font-size:.95rem}
+      .heroInfo .group{display:flex;margin-right:4px}
+      .hero .heroInfo .line{min-height:44px;gap:7px}
+      .hero .heroInfo i{height:14px;background:#bfc2c3}
+      .hero .group .avatar{border:2px solid var(--paper);width:25px;height:25px;font-size:.8rem}
+      .group .avatar+.avatar{margin-left:-6px}
+      .columns{grid-template-columns:minmax(0,1.86fr) minmax(315px,1fr);gap:26px}
+      .panel{box-shadow:none;border-radius:20px;padding:26px 30px 8px}
+      .panel.wide,main.wrap>.discuss{max-width:900px;margin-inline:auto;padding:32px 44px 14px}
+      .panel .heading{min-height:44px}
+      .panel .heading h2{font-size:1.35rem;letter-spacing:-.02em;font-weight:650}
+      .panel.wide>.heading h2,main.wrap>.discuss h2{font-size:1.65rem}
+      .allTopics,.side .endlink{min-height:44px;font-size:.95rem;font-weight:500;color:var(--blue)}
+      .discuss .topic{padding:28px 0;display:block;text-align:left}
+      .topicText .byline{display:flex;align-items:center;gap:12px;font-size:.875rem;color:var(--blue);line-height:1.4;margin-bottom:10px;font-weight:500}
+      .byline b{font-size:.8125rem;font-weight:500;color:#196756;display:inline-flex;align-items:center;gap:6px}
+      .byline b:before{content:"";width:6px;height:6px;border-radius:100%;background:#2e8a77}
+      .byline time{margin-left:auto;color:#667184;font-size:.85rem;font-weight:400}
+      .discuss .topic strong{display:block;line-height:1.55;font-weight:620;font-size:1.19rem;letter-spacing:-.01em;text-wrap:pretty}
+      .discuss .topic .excerpt{font-size:1rem;color:var(--muted);margin:8px 0 0;line-height:1.75;-webkit-line-clamp:2}
+      .topicText .engagement{display:block;color:#56667e;margin-top:12px;font-size:.875rem}
+      .panel.side{padding:20px 24px 10px}
+      .side .heading{margin-bottom:6px}
+      .side .heading h2{font-size:1.1rem}
+      .side .taskopen strong,.side .event strong{font-size:1rem;font-weight:520;line-height:1.6}
+      .side .taskopen{min-height:60px;padding:14px 0}
+      .side .event{padding:15px 0}
+      .side .endlink{display:flex;align-items:center;margin:3px auto 0;padding:0 6px}
+      .tabs .short{display:none}
+      .tabs{gap:22px}
+      .tabs button{font-weight:500}
+      .tabs .active:after{height:2px}
+      .member{padding:26px 0}
+      .member .grow>span{line-height:1.75;margin-top:8px}
+      .member .grow>b{font-weight:500}
+      .wide .event,.wide .taskopen{padding-block:20px}
+      footer{display:block;padding:32px 0;color:#606b78;line-height:1.65}
+      @media(max-width:1000px){
+        .panel,.panel.wide,main.wrap>.discuss{padding:22px 24px 8px}
+        .columns{grid-template-columns:minmax(0,1.55fr) minmax(280px,1fr);gap:18px}
+        .panel.side{padding:16px 18px 8px}
+      }
+      @media(max-width:800px){
+        .top{height:auto;min-height:60px}
+        .wrap{width:min(92%,680px)}
+        main.wrap{padding-top:22px;padding-bottom:calc(74px + env(safe-area-inset-bottom))}
+        .columns,.columns aside{display:grid;grid-template-columns:100%;gap:20px}
+        .hero{margin:0 4px 22px}
+        .hero .inside{padding:2px 0 0}
+        .hero h1{font-size:2rem;margin:9px 0 8px}
+        .hero .art{width:37%;top:6px;right:0;height:66%}
+        .hero .contest{font-size:.84rem;letter-spacing:.015em}
+        .hero .heroInfo{gap:12px;font-size:.875rem}
+        .hero .group .avatar{width:22px;height:22px;font-size:.75rem}
+        .tools .guestTag{font-size:.875rem;padding-inline:6px 0}
+        .bottom{inset:auto 0 0;max-width:none;background:#fff;padding:5px 4px calc(5px + env(safe-area-inset-bottom));border:none;border-top:1px solid #cdcfcb;border-radius:0;box-shadow:none}
+        .bottom button,.bottom button.on{border-radius:0;background:transparent;gap:4px;min-height:50px;font-size:.8rem}
+        .bottom button.on{color:#144fae;font-weight:650}
+        .bottom .on svg{stroke-width:2.3}
+        .bottom svg{height:21px;width:21px}
+        .tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(76px,1fr));gap:0;overflow:visible;padding:0;margin-top:13px}
+        .tabs button{padding:8px 0;font-size:.9375rem;min-width:0;min-height:46px;text-align:center}
+        .tabs .active:after{left:20%;right:20%}
+        .panel .heading h2{font-size:1.2rem}
+        .panel.wide>.heading h2,main.wrap>.discuss h2{font-size:1.42rem}
+        .discuss .topic{padding:23px 0}
+        .discuss .topic strong{font-size:1.085rem;line-height:1.55}
+        .discuss .topic .excerpt{line-height:1.65}
+        .panel.side{padding:18px 22px 8px}
+      }
+      @media(min-width:581px) and (max-width:800px){.tabs{display:flex;flex-wrap:wrap;justify-content:space-between}.tabs button{flex:1}}
+      @media(max-width:580px){
+        .wrap{width:calc(100% - 32px)}
+        .top .brand{font-size:1.19rem}
+        .hero .art{width:36%;height:60%;top:10px}
+        .hero h1{font-size:1.875rem}
+        .hero .heroInfo{justify-content:space-between;width:100%;gap:6px}
+        .hero .heroInfo i{display:none}
+        .hero .heroInfo .line{gap:5px}
+        .hero .heroInfo .line svg{display:inline-block;width:16px;height:16px}
+        .panel,.panel.wide,.panel.side,main.wrap>.discuss{padding:14px 19px 4px;border-radius:17px}
+        .panel.wide,main.wrap>.discuss{padding-top:20px}
+        .discuss .heading{min-height:44px}
+        .discuss .heading+.topic{padding-top:14px}
+        .topicText .byline{margin-bottom:7px;font-size:.85rem}
+        .discuss .topic .excerpt{font-size:.96rem}
+        .tabs .long{display:none}
+        .tabs .short{display:inline}
+        .tabs{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0}
+        .tabs button{flex:1 0 auto;padding:0 2px;font-size:.9rem;min-width:44px}
+        .tabs:has([data-c="filter:未完成"]){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:#f3f3ef;border:none;padding:3px;border-radius:13px}
+        .tabs:has([data-c="filter:未完成"]) .active{background:white;border-radius:10px;box-shadow:0 1px 4px #1523421a}
+        .tabs:has([data-c="filter:未完成"]) .active:after{display:none}
+        .member{padding:22px 0;gap:7px 12px}
+        .member .grow>span{line-height:1.65}
+        .member .avatar{width:38px;height:38px}
+        .member .grow>strong{font-size:1.04rem}
+        .member .link{font-size:.84rem}
+        .wide .taskopen,.wide .event{padding-block:17px}
+        .wide .taskopen strong,.wide .event strong{font-size:1rem;line-height:1.55}
+        footer{padding:24px 0;font-size:.82rem}
+      }
+      @media(max-width:365px){
+        .wrap{width:calc(100% - 24px)}
+        .panel,.panel.wide,.panel.side,main.wrap>.discuss{padding-inline:14px}
+        .hero .heroInfo{font-size:.81rem}
+        .hero .group .avatar{height:19px;width:19px}
+        .hero .contest{font-size:.75rem}
+        .hero .heroInfo .line svg{display:none}
+        .hero h1{font-size:1.65rem}
+        .tools .icon{min-width:42px;width:42px}
+        .top .brand{font-size:1.05rem}
+        .tabs button{font-size:.85rem}
+      }
     </style>
     <meta name="robots" content="noindex,nofollow" />
     <meta name="referrer" content="no-referrer" />
