@@ -413,7 +413,7 @@ function login(){
  '<form id="enter"><label for="email">邮箱地址</label><input required type="email" id="email" autocomplete="email" placeholder="name@example.com" maxlength="254">'+
  '<div id="codeBox" hidden><label for="otp">六位验证码</label><input type="text" inputmode="numeric" id="otp" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}"></div>'+
  '<button class="primary" id="go">获取验证码</button><button id="again" hidden type="button" class="link">更换邮箱或重新发送</button>'+
- '<output role="status" aria-live="polite"></output><small>点击获取即同意由 <a href="https://www.droomdazlean.com/free-email-gateway/" rel="noreferrer" target="_blank">DDS</a> 处理邮箱地址并发送验证码。无需设置密码。</small></form>'+
+ '<output role="status" aria-live="polite"></output><small>点击获取即同意由 <a href="https://www.descope.com/privacy" rel="noreferrer" target="_blank">Descope</a> 处理邮箱地址并验证身份。无需设置密码。</small></form>'+
  '<a class="memberLink" href="https://thinkbridge-unupa7.v2.appdeploy.ai/" rel="noreferrer">我是团队成员</a></main></div>';
  const email=$('#email'),submit=$('#go'),code=$('#otp'),again=$('#again'),out=$('output');
  let challenge='';
@@ -436,7 +436,7 @@ function login(){
        const sent=await post('/send',{email:email.value.trim()});
        state(sent.challenge);
      }else {
-       await post('/verify',{challenge,code:code.value});
+       await post('/verify',{challenge,email:email.value.trim(),code:code.value});
        location.replace('/');
      }
    } catch(err){out.textContent=err.message||'请检查网络并重试';email.readOnly=!!challenge}
