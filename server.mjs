@@ -50,7 +50,7 @@ export function createServer() {
         let input;
         try{input=JSON.parse(Buffer.concat(parts).toString('utf8'))}catch{return fail(400,'请检查输入。')}
         if(!input||typeof input!=='object')return fail(400,'请检查输入。');
-        body=JSON.stringify(path==='/send'?{email:input.email}:path==='/verify'?{challenge:input.challenge,code:input.code}:{});
+        body=JSON.stringify(path==='/send'?{email:input.email}:path==='/verify'?{challenge:input.challenge,email:input.email,code:input.code}:{});
         headers['Content-Type']='application/json';
         headers.Origin=source;
       }
@@ -72,4 +72,8 @@ export function createServer() {
   });
 }
 
-if (process.env.NODE_ENV!=='test')createServer().listen(Number(process.env.PORT||10000),'0.0.0.0');
+if (process.env.NODE_ENV!=='test') {
+ const server=createServer();
+ server.on('error',e=>console.error('ThinkBridge listener error',e.code||e.name));
+ server.listen(Number(process.env.PORT||10000),'0.0.0.0',()=>console.log('ThinkBridge guest relay listening',server.address().port));
+}
