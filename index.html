@@ -1921,6 +1921,98 @@
       .topicText strong,.grow strong,.title {overflow-wrap:anywhere}
       .topicText strong {white-space:normal;line-height:1.5}
       .topic .excerpt {display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+      /* Guest interface */
+      :root{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;--blue:#1657cb;--muted:#526077;--edge:#d3d3ce;--outline:#b5b6b2;-webkit-text-size-adjust:100%}
+      [hidden]{display:none!important}
+      button,a,select{touch-action:manipulation}
+      :focus-visible{outline:3px solid #2863ca;outline-offset:3px}
+      .portal{padding:max(24px,env(safe-area-inset-top)) 0 max(24px,env(safe-area-inset-bottom));color:#162338}
+      .portal main{width:min(92vw,448px);background:#fff;border:1px solid #b5b6b2;border-radius:28px;padding:32px 36px 14px;box-shadow:0 12px 40px #34291509,0 2px 5px #34291505}
+      .portal main>strong{display:block;text-align:center;font-weight:720;font-size:1.375rem;letter-spacing:-.045em}
+      .portal main>svg{width:86%;max-width:288px;height:auto;margin:18px auto 22px;color:#214e95}
+      .portal h1{font-size:1.7rem;line-height:1.25;font-weight:710;letter-spacing:-.025em;text-align:center}
+      .portal p{font-size:1rem;text-align:center;line-height:1.6;margin:8px 0 26px;color:#526077;text-wrap:balance}
+      .portal #enter label{font-size:.94rem;line-height:1.5;font-weight:600;margin:0 0 6px;display:block;color:#263750}
+      .portal #enter input{width:100%;font-size:1.0625rem;background:#fafaf9;border:1px solid #89919e;border-radius:14px;padding:13px 15px;min-height:52px;margin:0 0 16px;line-height:1.4}
+      .portal input::placeholder{color:#667286}
+      .portal #enter input:focus{outline:3px solid #d6e5ff;outline-offset:1px;background:white;border-color:var(--blue)}
+      .portal input[readonly]{color:#4f6076}
+      .portal #go{border-radius:15px;font-size:1.0625rem;min-height:52px;font-weight:620;background:var(--blue);border:none;box-shadow:none;margin:0}
+      .portal #go:hover{background:#104ab1}
+      .portal #again{min-height:44px;margin:2px 0 0;padding:6px}
+      .portal output{margin:12px 0 0;font-size:.9375rem;line-height:1.55;color:#aa321e}
+      .portal output:empty{display:none}
+      .portal output[data-tone=info]{color:#315587}
+      .portal small{margin:14px 0 0;text-align:center;font-size:.875rem;line-height:1.55;color:#586477;text-wrap:pretty}
+      .portal .memberLink{min-height:50px;display:flex;align-items:center;justify-content:center;gap:6px;margin:22px 0 0;padding:14px 0 4px;font-size:1rem;font-weight:550;color:#174ea8;text-decoration:none}
+      .portal .memberLink svg,.member .disclose{flex:none;width:16px;height:16px;margin:0}
+      .member .disclose{color:#64738a;align-self:center}
+      .brand,.tools .guestTag,.endlink,.heroInfo button,.tabs button,.icon,select{min-height:44px}
+      .icon,.tabs button{min-width:44px}
+      .tabs button{font-size:.95rem}
+      .tabs .active{font-weight:650}
+      .member .grow>span,.topic .excerpt{color:#475a73;line-height:1.6;font-size:1rem}
+      .member .grow>b{display:block;margin-top:3px;color:#294d80;font-size:.9375rem;font-weight:550}
+      .member .grow>strong{font-size:1.125rem}
+      .member .link{font-size:.9rem;color:#425576}
+      .member{align-items:center}
+      .member:last-child{border-bottom:0}
+      .snapshot{margin:14px 0;color:#526077;font-size:.875rem}
+      .topic .tile{border-radius:13px}
+      .panel{border-radius:20px}
+      .wide .line select{font-size:1rem}
+      .modalhead{background:white;position:sticky;top:0;z-index:2}
+      dialog{color:#17243d;overscroll-behavior:contain}
+      dialog .body{padding-bottom:max(24px,env(safe-area-inset-bottom))}
+      @media(max-width:800px){
+        .top{min-height:62px;height:auto;padding-top:env(safe-area-inset-top)}
+        .tools .guestTag{font-size:.875rem;border-radius:16px;min-height:44px;line-height:1.3;background:#f2f6fc;border-color:#99adca}
+        .tools .icon{width:44px;height:44px}
+        .bottom{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));inset:auto 12px max(10px,env(safe-area-inset-bottom));padding:5px;border-radius:30px;border:1px solid #b5bbc4;background:rgba(255,255,255,.96);box-shadow:0 5px 20px #17243d14,0 2px 4px #17243d0a;max-width:520px;margin:auto;gap:1px}
+        .bottom button{min-width:0;min-height:54px;gap:2px;line-height:1.25;font-size:.8125rem;border-radius:25px;color:#49576c;padding:4px 0}
+        .bottom .on{background:#e4eeff;color:#104db6;font-weight:650}
+        .bottom svg{width:22px;height:22px}
+        main.wrap{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
+        html{scroll-padding-bottom:calc(112px + env(safe-area-inset-bottom))}
+        .tabs{gap:20px;padding:0 2px}
+        .tabs button{padding:10px 0}
+        .topic .meta{row-gap:6px;flex-wrap:wrap}
+        .member{display:grid;grid-template-columns:auto minmax(0,1fr) 16px;align-items:start;gap:4px 12px;padding:18px 0}
+        .member .grow{grid-area:1/2}
+        .member .link{display:block;grid-area:2/2;font-size:.875rem}
+        .member .disclose{grid-area:1/3}
+        .member .avatar{margin-top:3px}
+        .brand{font-size:1.16rem}
+      }
+      @media(max-width:600px){
+        .portal main{padding:26px 22px 12px;border-radius:24px}
+        .portal main>svg{margin:15px auto 18px}
+        .portal h1{font-size:1.56rem}
+        .portal p{margin:8px 0 22px}
+        .portal #go,.portal #enter input{min-height:50px}
+        .portal .memberLink{margin-top:18px}
+        dialog{inset:auto 0 0;margin:auto auto 0;width:100%;max-width:100%;max-height:91dvh;border-radius:24px 24px 0 0;border-bottom:0}
+        .modalhead{min-height:62px;padding:10px 16px}
+        .modalhead h2{font-size:1.19rem}
+        .topic .excerpt{font-size:1rem}
+        .topic strong{font-size:1.0625rem}
+        .member .grow>span{font-size:.97rem}
+        .snapshot{margin:10px 0}
+      }
+      @media(max-width:370px){
+        .brand{font-size:1rem}
+        .tools .guestTag{padding:5px 7px;font-size:.8125rem}
+        .bottom{left:6px;right:6px}
+        .portal main{padding-inline:18px}
+      }
+      @media(max-height:690px){
+        .portal{padding:12px 0}
+        .portal main>svg{width:54%;margin:8px auto}
+        .portal p{margin-bottom:12px}
+      }
+      @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
     </style>
     <meta name="robots" content="noindex,nofollow" />
     <meta name="referrer" content="no-referrer" />
