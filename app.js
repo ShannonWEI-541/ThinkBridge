@@ -104,24 +104,24 @@ const plus = (cmd, label) => btn(cmd, ico('plus', 18) + label, 'primary'),
 const av = (k, sz = 30) =>
   `<span class="avatar ${/^p[0-4]$/.test(k) ? k : ''}" style="--size:${sz}px" title="${esc(name(k))}">${esc(k ? name(k)[0] : '?')}</span>`;
 function tabs(items) {
-  return `<div class="tabs">${items.map(t => btn('filter:' + t, t, filter === t ? 'active' : '')).join('')}</div>`;
+  const short={'产品方向':'产品','技术路线':'技术','研究评测':'研究','赛事筹备':'赛事','已决策':'决策','阶段目标':'目标'};
+  return `<div class="tabs">${items.map(t=>btn('filter:'+t,short[t]?'<span class="long">'+t+'</span><span class="short">'+short[t]+'</span>':t,filter===t?'active':'',t)).join('')}</div>`;
 }
 const pill = (label, n = 0) => `<span class="pill c${n}">${esc(label)}</span>`;
 const head = (title, right = '', count = '') =>
   `<div class="heading"><h2>${title}${count !== '' ? ` <span class="count">${count}</span>` : ''}</h2>${right}</div>`;
 function banner() {
   const due = item('submit');
-  return `<section class="hero"><div class="art">${landscape}</div><div class="inside"><div class="contest">${ico('flag', 17)} neXus AI for Good 2027</div><h1>团队工作台</h1><div class="line heroInfo">${btn(
+  return `<section class="hero"><div class="art">${landscape}</div><div class="inside"><div class="contest">neXus AI for Good 2027</div><h1>团队工作台</h1><div class="line heroInfo">${btn(
     'page:4',
     `<span class="group">${list('person')
-      .map(p => av(p.id, 31))
-      .join('')}</span>团队分工`,
+      .map(p => av(p.id, 27))
+      .join('')}</span>分工`,
     'line'
   )}${due && !due.hidden ? '<i></i>' + btn('view:submit', ico('cal', 17) + (due.date === '2027-01-09' ? '1 月 10 日前提交' : date(due.date) + '提交'), 'line') : ''}</div></div></section>`;
 }
 function topicCard(x) {
-  const c = Math.max(0, cats.indexOf(x.cat)),
-    comments = children(x, 'note'),
+  const comments = children(x, 'note'),
     plans = children(x, 'idea'),
     dec = children(x, 'decision')[0],
     latest = [x, ...comments, ...plans, ...children(x, 'decision')].sort(
@@ -129,7 +129,7 @@ function topicCard(x) {
     )[0];
   return btn(
     'view:' + x.id,
-    `<span class="tile c${c}">${ico(['layers', 'code', 'lab', 'flag'][c], 23)}</span><span class="topicText"><strong>${esc(x.title)}</strong><span class="excerpt">${esc(x.text || '等待团队补充观点')}</span><span class="meta">${pill(x.cat, c)}${dec ? pill('已决策', 2) : ''}<span>${ico('vote', 15)}${plans.length} 个方案</span><span>${ico('chat', 15)}${comments.length} 条观点</span><time>${stamp(latest)}</time></span></span>`,
+    `<span class="topicText"><span class="byline"><span>${esc(x.cat)}</span>${dec?'<b>已决策</b>':''}<time>${stamp(latest)}</time></span><strong>${esc(x.title)}</strong><span class="excerpt">${esc(x.text || '等待团队补充观点')}</span>${plans.length||comments.length?'<span class="engagement">'+[plans.length?plans.length+' 个方案':'',comments.length?comments.length+' 条观点':''].filter(Boolean).join(' · ')+'</span>':''}</span>`,
     'topic'
   );
 }
@@ -149,7 +149,9 @@ function discussion() {
         (filter === '已决策' && children(x, 'decision').length)
     )
     .sort((a, b) => activity(b) - activity(a));
-  return `<section class="panel discuss">${head(page ? '讨论区' : '团队讨论', plus('new:topic', '发起讨论'))}${tabs(['全部', ...cats, ...(page ? ['已决策'] : [])])}${all.map(topicCard).join('') || empty('暂无相关讨论')}</section>`;
+  const summary=page===0;
+  const listHtml=(summary?all.slice(0,3):all).map(topicCard).join('');
+  return `<section class="panel discuss">${head(summary?'最近讨论':'讨论区',summary?btn('page:1','查看全部','allTopics'):'')}${summary?'':tabs(['全部',...cats,'已决策'])}${listHtml||empty('暂无相关讨论')}</section>`;
 }
 function taskRow(x, small = false) {
   let checked = done(x);
@@ -166,12 +168,12 @@ function eventRow(x, small = false) {
 }
 function overview() {
   const todo = tasks().filter(x => !done(x)),
-    soon = events().filter(x => !done(x));
+    soon = events().filter(x => !done(x)).sort((a,b)=>Number(a.date < now())-Number(b.date < now())||byDate(a,b));
   return (
     banner() +
     `<div class="columns">${discussion()}<aside><section class="panel side">${head('待办任务', btn('new:task', ico('plus', 21), 'icon', '添加任务'), todo.length)}${
       todo
-        .slice(0, 5)
+        .slice(0, 3)
         .map(x => taskRow(x, true))
         .join('') || empty('所有任务都已完成')
     }${btn('page:2', '查看全部任务', 'endlink')}</section><section class="panel side">${head('近期日程', btn('page:3', ico('cal', 20), 'icon', '查看日程'))}${
@@ -241,7 +243,7 @@ function render() {
       )
     )
     .join('');
-  app.innerHTML = `<header><div class="wrap top">${btn('page:0', 'ThinkBridge', 'brand')}<nav>${navline}</nav><div class="tools">${btn('tour', ico('help', 18) + '<span>新手教程</span>', 'guideBtn', '新手教程')}${btn('search', ico('search', 21), 'icon', '搜索全站')}${btn('activity', ico('bell', 21), 'icon', '最近动态')}<i></i>${guest() ? btn('profile', '访客 · 只读', 'guestTag', '访客 · 只读，打开账号菜单') : btn('profile', av(me, 34) + ico('down', 16), 'line', '当前账号 ' + name(me))}</div></div></header><main class="wrap">${failed ? `<div class="warning">同步失败，数据可能已过期。${btn('retry', '重新同步', 'link')}</div>` : ''}<div class="snapshot">访客只读 · 1 月 1 日更新成员与选拔结果</div>${[overview, discussion, tasksPage, schedule, team][page]()}<footer>ThinkBridge · <a href="https://thinkbridge-unupa7.v2.appdeploy.ai/" rel="noreferrer">成员进入协作站</a></footer></main><div class="bottom" role="navigation" aria-label="主导航">${navline.replace('<span>会议与日程</span>','<span>日程</span>')}</div>`;
+  app.innerHTML = `<header><div class="wrap top">${btn('page:0', 'ThinkBridge', 'brand')}<nav>${navline}</nav><div class="tools">${btn('tour', ico('help', 18) + '<span>新手教程</span>', 'guideBtn', '新手教程')}${btn('search', ico('search', 21), 'icon', '搜索全站')}${btn('activity', ico('bell', 21), 'icon', '最近动态')}<i></i>${guest() ? btn('profile', '访客只读', 'guestTag', '访客 · 只读，打开账号菜单') : btn('profile', av(me, 34) + ico('down', 16), 'line', '当前账号 ' + name(me))}</div></div></header><main class="wrap">${failed ? `<div class="warning">同步失败，数据可能已过期。${btn('retry', '重新同步', 'link')}</div>` : ''}${[overview, discussion, tasksPage, schedule, team][page]()}<footer><span>1 月 1 日更新成员与选拔结果</span> · <a href="https://thinkbridge-unupa7.v2.appdeploy.ai/" rel="noreferrer">成员进入协作站</a></footer></main><div class="bottom" role="navigation" aria-label="主导航">${navline.replace('<span>会议与日程</span>','<span>日程</span>')}</div>`;
 }
 
 function tell(t) {
@@ -401,7 +403,7 @@ document.addEventListener('click',async e=>{
     if($('.tabs'))$('.tabs').scrollLeft=previous?.tabs||0;
     window.scrollTo(0,previous?.top||0);
   }
-  else if(op==='filter'){const offset=$('.tabs')?.scrollLeft||0;filter=k;render();const bar=$('.tabs');if(bar){bar.scrollLeft=offset;bar.querySelector('.active')?.scrollIntoView({block:'nearest',inline:'nearest'})}}
+  else if(op==='filter'){filter=k;render();$('.tabs')?.querySelector('.active')?.focus({preventScroll:true})}
   else if(op==='close')back();
   else if(op==='retry')location.reload();
   else if(op==='logout'){
