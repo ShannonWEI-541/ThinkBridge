@@ -2,7 +2,7 @@ const SEED = [],
   cats = ['产品方向', '技术路线', '研究评测', '赛事筹备'],
   states = ['待开始', '进行中', '受阻', '已完成'],
   landscape =
-    '<svg viewBox="0 0 420 180" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="#294976" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round">\n<path d="M27 126 C111 124 257 128 393 125"/>\n<path d="M114 148 Q112 87 115 32 L126 32 Q125 88 127 147 M293 148 Q295 82 293 31 L304 31 Q306 91 305 148"/>\n<path d="M35 124 Q89 107 114 44 M126 44 C168 122 254 123 294 43 M305 43 Q330 106 384 123"/>\n<path stroke-width="3.2" d="M73 106 L73 124 M162 87 L162 124 M210 104 L210 124 M258 88 L258 125 M346 105 L346 124"/>\n<path d="M105 148 L136 147 M285 148 L314 148"/>\n</svg>',
+    '<svg viewBox="0 0 360 115" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="#295796" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 79H351M94 92V16h8v76m156 0V16h8v76M23 78Q66 67 94 22M102 22Q180 114 258 22M266 22Q294 67 337 78"/><path stroke-width="1.8" d="M55 64v15m21-32v32m52-31v31m26-16v16m26-11v11m26-16v16m26-31v31m52-32v32m21-15v15"/><path d="M85 92h26m138 0h26"/><path stroke="#8ba4c6" stroke-width="2" d="M45 97h25m60 0h34m28 0h38m60 0h25M98 105h16m48 0h34m48 0h16"/></svg>',
   local = false;
 const $ = s => document.querySelector(s),
   app = $('#app'),
@@ -58,6 +58,7 @@ let rows = SEED.map(x=>({...x})),
   timer,
   imports = [],
   snapshot = 0;
+const sectionState = new Map();
 const nav = ['工作台', '讨论区', '任务', '会议与日程', '团队'],
   icons = ['grid', 'chat', 'check', 'cal', 'users'],
   kindNames = {
@@ -96,7 +97,7 @@ const guestActions = new Set(['page','view','filter','search','profile','activit
 const canUse = cmd => !guest() || guestActions.has(cmd.split(':')[0]);
 function btn(cmd, html, cls = '', label = '') {
   if (!canUse(cmd)) return '';
-  return `<button type="button" data-c="${esc(cmd)}" class="${cls}" ${label ? `aria-label="${esc(label)}" title="${esc(label)}"` : ''}>${html}</button>`;
+  return `<button type="button" data-c="${esc(cmd)}" class="${cls}" ${cmd==='page:'+page&&cls==='on'?'aria-current="page"':cmd.startsWith('filter:')?'aria-pressed="'+(cls==='active')+'"':''} ${label ? `aria-label="${esc(label)}" title="${esc(label)}"` : ''}>${html}</button>`;
 }
 const plus = (cmd, label) => btn(cmd, ico('plus', 18) + label, 'primary'),
   empty = t => `<div class="empty">${esc(t)}</div>`;
@@ -182,7 +183,7 @@ function overview() {
   );
 }
 function select(name, opts, val) {
-  return `<select name="${name}">${opts
+  return `<select aria-label="按负责人筛选" name="${name}">${opts
     .map(v => {
       let [k, t] = Array.isArray(v) ? v : [v, v];
       return `<option value="${esc(k)}" ${k === val ? 'selected' : ''}>${esc(t)}</option>`;
@@ -199,7 +200,7 @@ function tasksPage() {
         (filter === '未完成' && !done(x)) ||
         x.status === filter
     );
-  return `<section class="panel wide">${head('任务清单', plus('new:task', '添加任务'))}<div class="between"><div class="line">${select('assignee', [['', '全部成员'], ...people(), ['none', '未分配']], person)}<span class="muted">已完成 ${complete} / ${all.length}</span></div>${btn('mine', person === me ? '查看团队' : '只看我的', 'link')}</div><progress value="${complete}" max="${all.length || 1}"></progress>${tabs(['未完成', '全部', ...states])}${show.map(x => taskRow(x)).join('') || empty('当前筛选下没有任务')}</section>`;
+  return `<section class="panel wide">${head('任务清单', plus('new:task', '添加任务'))}<div class="between"><div class="line">${select('assignee', [['', '全部成员'], ...people(), ['none', '未分配']], person)}<span class="muted">已完成 ${complete} / ${all.length}</span></div>${btn('mine', person === me ? '查看团队' : '只看我的', 'link')}</div><progress aria-label="任务完成进度" value="${complete}" max="${all.length || 1}"></progress>${tabs(['未完成', '全部', ...states])}${show.map(x => taskRow(x)).join('') || empty('当前筛选下没有任务')}</section>`;
 }
 function schedule() {
   let a = events()
@@ -220,7 +221,7 @@ function team() {
     .map(x =>
       btn(
         'view:' + x.id,
-        `${av(x.id, 46)}<span class="grow"><strong>${esc(x.title)}</strong><b>${esc(x.cat)}</b><span>${esc(x.bio || x.text)}</span>${x.skills ? `<span class="skill">${esc(x.skills)}</span>` : ''}</span><span class="link">${tasks().filter(t => t.owner === x.id && !done(t)).length} 项待办</span>`,
+        `${av(x.id, 46)}<span class="grow"><strong>${esc(x.title)}</strong><b>${esc(x.cat)}</b><span>${esc(x.bio || x.text)}</span>${x.skills ? `<span class="skill">${esc(x.skills)}</span>` : ''}</span><span class="link">${tasks().filter(t => t.owner === x.id && !done(t)).length} 项待办</span><svg class="disclose" aria-hidden="true" fill="none" viewBox="0 0 16 16"><path d="m6 3 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
         'member'
       )
     )
@@ -240,7 +241,7 @@ function render() {
       )
     )
     .join('');
-  app.innerHTML = `<header><div class="wrap top">${btn('page:0', 'ThinkBridge', 'brand')}<nav>${navline}</nav><div class="tools">${btn('tour', ico('help', 18) + '<span>新手教程</span>', 'guideBtn', '新手教程')}${btn('search', ico('search', 21), 'icon', '搜索全站')}${btn('activity', ico('bell', 21), 'icon', '最近动态')}<i></i>${guest() ? btn('profile', '访客 · 只读', 'guestTag', '访客 · 只读，打开账号菜单') : btn('profile', av(me, 34) + ico('down', 16), 'line', '当前账号 ' + name(me))}</div></div></header><main class="wrap">${failed ? `<div class="warning">同步失败，数据可能已过期。${btn('retry', '重新同步', 'link')}</div>` : ''}<div class="snapshot">访客只读 · 1 月 1 日更新成员与选拔结果</div>${[overview, discussion, tasksPage, schedule, team][page]()}<footer>ThinkBridge · <a href="https://thinkbridge-unupa7.v2.appdeploy.ai/" rel="noreferrer">成员进入协作站</a></footer></main><div class="bottom">${navline}</div>`;
+  app.innerHTML = `<header><div class="wrap top">${btn('page:0', 'ThinkBridge', 'brand')}<nav>${navline}</nav><div class="tools">${btn('tour', ico('help', 18) + '<span>新手教程</span>', 'guideBtn', '新手教程')}${btn('search', ico('search', 21), 'icon', '搜索全站')}${btn('activity', ico('bell', 21), 'icon', '最近动态')}<i></i>${guest() ? btn('profile', '访客 · 只读', 'guestTag', '访客 · 只读，打开账号菜单') : btn('profile', av(me, 34) + ico('down', 16), 'line', '当前账号 ' + name(me))}</div></div></header><main class="wrap">${failed ? `<div class="warning">同步失败，数据可能已过期。${btn('retry', '重新同步', 'link')}</div>` : ''}<div class="snapshot">访客只读 · 1 月 1 日更新成员与选拔结果</div>${[overview, discussion, tasksPage, schedule, team][page]()}<footer>ThinkBridge · <a href="https://thinkbridge-unupa7.v2.appdeploy.ai/" rel="noreferrer">成员进入协作站</a></footer></main><div class="bottom" role="navigation" aria-label="主导航">${navline.replace('<span>会议与日程</span>','<span>日程</span>')}</div>`;
 }
 
 function tell(t) {
@@ -390,8 +391,17 @@ document.addEventListener('click',async e=>{
   const cmd=e.target.closest('[data-c]')?.dataset.c;
   if(!cmd||!canUse(cmd))return;
   const [op,k]=cmd.split(':');
-  if(op==='page'){page=+k;person='';filter=page===2?'未完成':'全部';dismiss();render();window.scrollTo(0,0)}
-  else if(op==='filter'){filter=k;render()}
+  if(op==='page'){
+    const target=Number(k);
+    if(target===page){dismiss();window.scrollTo(0,0);return}
+    sectionState.set(page,{filter,person,top:window.scrollY,tabs:$('.tabs')?.scrollLeft||0});
+    const previous=sectionState.get(target);
+    page=target;person=previous?.person||'';filter=previous?.filter||(page===2?'未完成':'全部');
+    dismiss();render();
+    if($('.tabs'))$('.tabs').scrollLeft=previous?.tabs||0;
+    window.scrollTo(0,previous?.top||0);
+  }
+  else if(op==='filter'){const offset=$('.tabs')?.scrollLeft||0;filter=k;render();const bar=$('.tabs');if(bar){bar.scrollLeft=offset;bar.querySelector('.active')?.scrollIntoView({block:'nearest',inline:'nearest'})}}
   else if(op==='close')back();
   else if(op==='retry')location.reload();
   else if(op==='logout'){
@@ -409,12 +419,12 @@ async function post(path,body){
 }
 function login(){
  app.innerHTML='<div class="portal"><main><strong>ThinkBridge</strong>'+landscape+
- '<h1>访客登录</h1><p>验证邮箱后，只读浏览团队讨论、任务与日程。</p>'+
+ '<h1>访客登录</h1><p>用邮箱验证码查看团队讨论、任务和日程。</p>'+
  '<form id="enter"><label for="email">邮箱地址</label><input required type="email" id="email" autocomplete="email" placeholder="name@example.com" maxlength="254">'+
  '<div id="codeBox" hidden><label for="otp">六位验证码</label><input type="text" inputmode="numeric" id="otp" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}"></div>'+
  '<button class="primary" id="go">获取验证码</button><button id="again" hidden type="button" class="link">更换邮箱或重新发送</button>'+
- '<output role="status" aria-live="polite"></output><small>点击获取即同意由 <a href="https://www.descope.com/privacy" rel="noreferrer" target="_blank">Descope</a> 处理邮箱地址并验证身份。无需设置密码。</small></form>'+
- '<a class="memberLink" href="https://thinkbridge-unupa7.v2.appdeploy.ai/" rel="noreferrer">我是团队成员</a></main></div>';
+ '<output role="status" aria-live="polite"></output><small>获取验证码即同意由 <a href="https://www.descope.com/privacy" rel="noreferrer" target="_blank">Descope</a> 验证邮箱。无需密码，仅限浏览。</small></form>'+
+ '<a class="memberLink" href="https://thinkbridge-unupa7.v2.appdeploy.ai/" rel="noreferrer">进入团队协作站<svg class="disclose" aria-hidden="true" fill="none" viewBox="0 0 16 16"><path d="m6 3 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></main></div>';
  const email=$('#email'),submit=$('#go'),code=$('#otp'),again=$('#again'),out=$('output');
  let challenge='';
  function state(value){
@@ -422,6 +432,7 @@ function login(){
   email.readOnly=code.required=!!value;
   $('#codeBox').hidden=again.hidden=!value;
   submit.textContent=value?'验证并进入':'获取验证码';
+  out.dataset.tone='info';
   code.value='';out.textContent=value?'验证码已发送，5 分钟内有效。未收到请检查垃圾邮件。':'';
   (value?code:email).focus();
  }
@@ -430,6 +441,9 @@ function login(){
    e.preventDefault();
    if(submit.disabled)return;
    submit.disabled=again.disabled=true;
+   out.textContent='';out.dataset.tone='info';
+   submit.setAttribute('aria-busy','true');
+   submit.textContent=challenge?'正在验证…':'正在发送…';
    email.readOnly=true; out.textContent=challenge?'验证中…':'正在发送…';
    try{
      if(!challenge){
@@ -439,8 +453,8 @@ function login(){
        await post('/verify',{challenge,email:email.value.trim(),code:code.value});
        location.replace('/');
      }
-   } catch(err){out.textContent=err.message||'请检查网络并重试';email.readOnly=!!challenge}
-   finally{submit.disabled=again.disabled=false}
+   } catch(err){out.dataset.tone='error';out.textContent=err.message||'请检查网络并重试';email.readOnly=!!challenge}
+   finally{submit.removeAttribute('aria-busy');submit.textContent=challenge?'验证并进入':'获取验证码';submit.disabled=again.disabled=false}
  }
 }
 async function main(){
